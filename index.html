@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intiterra Apart Hotel - Sistema de Cotización Profesional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <style>
+:root {
+  --color-wine: #5a3a3a;
+  --color-wine-dark: #4a2a2a;
+  --color-wine-hover: #6a4a4a;
+  --color-primary: #5a3a3a;
+  --color-secondary: #5a3a3a;
+  --color-accent: #8b6f47;
+  --color-gold: #8b6f47;
+  --color-gold-light: #9b7f57;
+  --color-white: #FFFFFF;
+  --color-cream: #FAF9F6;
+  --color-bg-light: #F8F8F8;
+  --color-input-bg: #F5F5F5;
+  --color-text: #2A2936;
+  --color-text-light: #666666;
+  --color-border: #E5E5E5;
+  --color-error: #E74C3C;
+  --color-success: #27AE60;
+  --font-primary: 'Montserrat', sans-serif;
+  --font-secondary: 'Inter', sans-serif;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 6px 16px rgba(139, 69, 19, 0.12);
+  --shadow-lg: 0 10px 30px rgba(139, 69, 19, 0.18);
+  --shadow-glow: 0 6px 24px rgba(212, 175, 55, 0.35);
+  --transition-smooth: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-secondary);
+  background: #2a2a2a;
+  color: var(--color-text);
+  line-height: 1.65;
+  min-height: 100vh;
+  padding: 0;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  background: #1a1a1a;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 40px;
+  background: linear-gradient(135deg, #5a3a3a 0%, #4a2a2a 100%);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(201, 169, 97, 0.1), transparent);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #C9A961, #D4B570, #C9A961);
+  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.5);
+}
+
+.logo-container {
+  flex-shrink: 0;
+}
+
+.logo {
+  height: 75px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 2px solid var(--color-gold);
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 15px rgba(201, 169, 97, 0.3);
+  transition: all 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(201, 169, 97, 0.5);
+}
+
+.header-text {
+  flex-grow: 1;
+  text-align: left;
+  margin-left: 30px;
+}
+
+.header h1 {
+  font-family: var(--font-primary);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-white);
+  margin: 0 0 6px 0;
+  letter-spacing: 3px;
+  text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+.header .subtitle {
+  font-size: 13px;
+  color: var(--color-gold-light);
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  margin: 0;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.main-content {
+  padding: 40px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.card {
+  background: #252525;
+  border-radius: 12px;
+  padding: 30px;
+  margin-bottom: 28px;
+  border: 1px solid rgba(201, 169, 97, 0.15);
+  box-shadow: 0 3px 15px rgba(139, 69, 19, 0.06);
+  transition: var(--transition-smooth);
+}
+
+.card:hover {
+  box-shadow: 0 8px 28px rgba(139, 69, 19, 0.12);
+  transform: translateY(-2px);
+}
+
+.card-header {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-gold);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--color-gold);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+.card-header::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 60px;
+  height: 2px;
+  background: var(--color-gold-light);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  font-weight: 600;
+  color: #b0b0b0;
+  margin-bottom: 7px;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.form-input,
+.form-select {
+  padding: 13px 16px;
+  border: 1.5px solid rgba(139, 111, 71, 0.3);
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: var(--font-secondary);
+  transition: var(--transition-smooth);
+  background: #1a1a1a;
+  color: #e0e0e0;
+  width: 100%;
+  letter-spacing: 0.2px;
+}
+
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border: 2px solid var(--color-gold);
+  background: #2a2a2a;
+  box-shadow: 0 0 20px rgba(139, 111, 71, 0.4);
+  transform: translateY(-2px);
+}
+
+.form-input:hover,
+.form-select:hover {
+  border-color: var(--color-gold);
+  background: #2a2a2a;
+}
+
+.table-container {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #1a1a1a;
+}
+
+thead {
+  background: var(--color-wine);
+  color: #f0f0f0;
+}
+
+thead th {
+  padding: 16px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+tbody td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #3a3a3a;
+  font-size: 0.95rem;
+  color: #d0d0d0;
+}
+
+tbody tr:hover {
+  background: rgba(139, 111, 71, 0.15);
+  transition: background 0.2s ease;
+}
+
+tbody tr:nth-child(even) {
+  background: #222222;
+}
+
+.quantity-input {
+  width: 80px;
+  padding: 8px;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 500;
+  background: #1a1a1a;
+  color: #e0e0e0;
+}
+
+.price-badge {
+  background: rgba(139, 111, 71, 0.2);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  color: var(--color-gold);
+  display: inline-block;
+}
+
+.preview-panel {
+  position: sticky;
+  top: 20px;
+  background: #252525;
+  border-left: 4px solid var(--color-gold);
+  border-radius: 12px;
+  padding: 26px;
+  height: fit-content;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(139, 111, 71, 0.3);
+  transition: var(--transition-smooth);
+}
+
+.preview-panel .card-header {
+  font-size: 14px;
+  color: var(--color-wine);
+  margin-bottom: 20px;
+  border-bottom-color: var(--color-gold);
+}
+
+.summary-card {
+  background: transparent;
+  padding: 0;
+  margin-top: 0;
+  border: none;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid #3a3a3a;
+  font-size: 12.5px;
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+.summary-label {
+  font-size: 12.5px;
+  color: #c0c0c0;
+  font-weight: 500;
+}
+
+.summary-value {
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--color-gold);
+}
+
+.summary-total {
+  margin-top: 16px;
+  padding: 14px;
+  background: var(--color-wine);
+  border-radius: 8px;
+  border: 2px solid var(--color-gold);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.summary-total .summary-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-white);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.summary-total .summary-value {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+.btn {
+  padding: 14px 28px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-primary {
+  background: var(--color-wine);
+  color: #f0f0f0;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(201, 169, 97, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5), 0 6px 24px rgba(139, 111, 71, 0.4);
+  background: var(--color-wine-hover);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-container {
+  text-align: center;
+  margin-top: 32px;
+}
+
+.extras-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.extra-item {
+  background: #1a1a1a;
+  padding: 18px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(139, 111, 71, 0.3);
+  transition: all 0.3s ease;
+}
+
+.extra-item:hover {
+  border-color: var(--color-gold);
+  box-shadow: 0 2px 10px rgba(139, 111, 71, 0.3);
+  transform: translateY(-2px);
+}
+
+.extra-item label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: #c0c0c0;
+}
+
+.form-column {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.info-box {
+  background: rgba(139, 111, 71, 0.12);
+  border-left: 4px solid var(--color-gold);
+  padding: 18px;
+  border-radius: 10px;
+  margin-top: 16px;
+  border: 1px solid rgba(139, 111, 71, 0.3);
+}
+
+.info-box p {
+  font-size: 0.9rem;
+  color: #a0a0a0;
+  line-height: 1.6;
+}
+
+.error-message,
+.success-message {
+  padding: 16px 20px;
+  border-radius: 10px;
+  margin: 20px 0;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: fadeInSlide 0.4s ease;
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.error-message {
+  background: rgba(231, 76, 60, 0.1);
+  border: 2px solid var(--color-error);
+  color: var(--color-error);
+}
+
+.success-message {
+  background: rgba(39, 174, 96, 0.1);
+  border: 2px solid var(--color-success);
+  color: var(--color-success);
+}
+
+.error-message::before {
+  content: '⚠';
+  font-size: 1.5rem;
+}
+
+.success-message::before {
+  content: '✓';
+  font-size: 1.5rem;
+}
+
+
+
+.form-input.error,
+.form-select.error {
+  border-color: var(--color-error);
+  background: rgba(231, 76, 60, 0.05);
+}
+
+.form-input.success,
+.form-select.success {
+  border-color: var(--color-success);
+}
+
+.form-input::placeholder {
+  color: #999999;
+  font-style: italic;
+}
+
+.spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 1024px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .preview-panel {
+    position: relative;
+    top: 0;
+  }
+  
+  .main-content {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+  
+  .header-text {
+    margin-left: 0;
+    margin-top: 15px;
+    text-align: center;
+  }
+  
+  .header h1 {
+    font-size: 22px;
+  }
+  
+  .main-content {
+    padding: 20px;
+  }
+  
+  .card {
+    padding: 20px;
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .table-container {
+    font-size: 0.9rem;
+  }
+  
+  thead th,
+  tbody td {
+    padding: 10px 8px;
+  }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <img src="logo.jpeg" alt="Intiterra Apart Hotel" class="logo" onerror="this.style.display='none';">
+            </div>
+            <div class="header-text">
+                <h1>INTITERRA APART HOTEL</h1>
+                <div class="subtitle">Valle Sagrado • Cusco, Perú</div>
+            </div>
+        </div>
+  <!-- Imagen oculta para servir como fallback al generar PDF (se carga en el DOM) -->
+  <img id="pdfLogo" src="logo.jpeg" alt="logo para PDF" style="display:none;" />
+        
+        <div class="main-content">
+            <div class="card">
+                <div class="card-header">Información General</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Nombre de Agencia *</label>
+                        <input type="text" class="form-input" id="agencia" placeholder="Ingrese nombre de agencia">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Contacto *</label>
+                        <input type="text" class="form-input" id="contacto" placeholder="Nombre del contacto">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Correo *</label>
+                        <input type="email" class="form-input" id="email" placeholder="correo@ejemplo.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Referencia</label>
+                        <input type="text" class="form-input" id="referencia" placeholder="Código o referencia">
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Fecha de Check-in *</label>
+                        <input type="date" class="form-input" id="checkin">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Fecha de Check-out *</label>
+                        <input type="date" class="form-input" id="checkout">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Noches</label>
+                        <input type="number" class="form-input" id="noches" min="1" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tipo de Tarifa</label>
+                        <select class="form-select" id="tipoTarifa">
+                            <option value="confidencial">Tarifa Confidencial (Agencias)</option>
+                            <option value="directa">Tarifa Directa (Público)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <p><strong>Nota:</strong> Las tarifas confidenciales NO incluyen IGV ni servicios (20% adicional). Las tarifas directas SÍ incluyen impuestos.</p>
+                </div>
+                <div id="checkboxesImpuestos" style="display: none; margin-top: 18px; background: rgba(212, 175, 55, 0.08); border: 1.5px solid rgba(212, 175, 55, 0.3); border-radius: 10px; padding: 16px;">
+                    <div style="font-weight: 700; font-size: 12px; color: var(--color-wine); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Impuestos Aplicables</div>
+                    <div style="display: flex; gap: 22px; flex-wrap: wrap;">
+                        <label style="display: flex; align-items: center; gap: 9px; cursor: pointer; font-size: 13px; font-weight: 500;">
+                            <input type="checkbox" id="aplicarIGV" checked style="width: 17px; height: 17px; cursor: pointer; accent-color: var(--color-primary);">
+                            <span>Aplicar IGV (10%)</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 9px; cursor: pointer; font-size: 13px; font-weight: 500;">
+                            <input type="checkbox" id="aplicarServicio" checked style="width: 17px; height: 17px; cursor: pointer; accent-color: var(--color-primary);">
+                            <span>Aplicar Servicio (10%)</span>
+                        </label>
+                    </div>
+                    <div style="margin-top: 9px; font-size: 11.5px; color: var(--color-text-light); font-style: italic;">💡 Para clientes extranjeros exentos, desmarque los impuestos correspondientes</div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="form-column">
+                    <div class="card">
+                        <div class="card-header">Selección de Habitaciones</div>
+                        <div class="table-container">
+                            <table id="roomsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Tipo de Habitación</th>
+                                        <th>Capacidad</th>
+                                        <th>Precio por Noche</th>
+                                        <th>Cantidad</th>
+                                        <th>Subtotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="roomsTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">Servicios Adicionales</div>
+                        <div class="extras-grid">
+                            <div class="extra-item">
+                                <label>Personas Adicionales</label>
+                                <input type="number" class="form-input quantity-input" id="personasAdicionales" min="0" value="0">
+                                <div style="margin-top: 8px; font-size: 0.9rem; color: var(--color-text-light);">USD $20.00 c/u</div>
+                            </div>
+                            <div class="extra-item">
+                                <label>Desayunos Adicionales</label>
+                                <input type="number" class="form-input quantity-input" id="desayunosAdicionales" min="0" value="0">
+                                <div style="margin-top: 8px; font-size: 0.9rem; color: var(--color-text-light);">USD $10.00 c/u</div>
+                            </div>
+                            <div class="extra-item">
+                                <label>Box Lunch</label>
+                                <input type="number" class="form-input quantity-input" id="boxLunch" min="0" value="0">
+                                <div style="margin-top: 8px; font-size: 0.9rem; color: var(--color-text-light);">USD $10.00 c/u</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="preview-panel">
+                    <div class="card-header">Resumen de Cotización</div>
+                    <div class="summary-card">
+                        <div class="summary-row">
+                            <div class="summary-label">Subtotal Habitaciones:</div>
+                            <div class="summary-value" id="subtotalHabitaciones">USD $0.00</div>
+                        </div>
+                        <div class="summary-row">
+                            <div class="summary-label">Servicios Adicionales:</div>
+                            <div class="summary-value" id="subtotalExtras">USD $0.00</div>
+                        </div>
+                        <div class="summary-row" id="igvRow" style="display: none;">
+                            <div class="summary-label">IGV (10%):</div>
+                            <div class="summary-value" id="igvMonto">USD $0.00</div>
+                        </div>
+                        <div class="summary-row" id="servicioRow" style="display: none;">
+                            <div class="summary-label">Servicio (10%):</div>
+                            <div class="summary-value" id="servicioMonto">USD $0.00</div>
+                        </div>
+                        <div class="summary-row summary-total">
+                            <div class="summary-label">TOTAL:</div>
+                            <div class="summary-value" id="total">USD $0.00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+            <div id="successMessage" class="success-message" style="display: none;"></div>
+            
+            <div class="btn-container">
+                <button class="btn btn-primary" id="generarPdfBtn" onclick="generarPDF()">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                        <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+                    </svg>
+                    <span id="btnText">Generar Cotización PDF</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+// ============================================
+// INTITERRA APART HOTEL - SISTEMA DE COTIZACIÓN
+// Versión Definitiva - 100% Funcional
+// ============================================
+
+const hotelData = {
+  tarifasConfidenciales: [
+    { tipo: 'Superior Matrimonial', capacidad: 2, precio: 59 },
+    { tipo: 'Superior Doble', capacidad: 2, precio: 79 },
+    { tipo: 'Superior Triple', capacidad: 3, precio: 100 },
+    { tipo: 'Deluxe Matrimonial', capacidad: 2, precio: 79 },
+    { tipo: 'Suite Matrimonial', capacidad: 2, precio: 110 },
+    { tipo: 'Suite Premium', capacidad: 3, precio: 130 },
+    { tipo: 'Dúplex Familiar', capacidad: 3, precio: 130 },
+    { tipo: 'King Castle', capacidad: 4, precio: 193 }
+  ],
+  tarifasDirectas: [
+    { tipo: 'Superior Matrimonial', capacidad: 2, precio: 78 },
+    { tipo: 'Deluxe Matrimonial', capacidad: 2, precio: 95 },
+    { tipo: 'Superior Doble', capacidad: 2, precio: 95 },
+    { tipo: 'Superior Triple', capacidad: 3, precio: 134 },
+    { tipo: 'Suite Matrimonial', capacidad: 2, precio: 134 },
+    { tipo: 'Suite Premium', capacidad: 3, precio: 157 },
+    { tipo: 'Dúplex Matrimonial', capacidad: 4, precio: 168 },
+    { tipo: 'King Castle', capacidad: 5, precio: 258 }
+  ],
+  extras: {
+    personaAdicional: 20,
+    desayunoAdicional: 10,
+    boxLunch: 10
+  }
+};
+
+let cantidadesHabitaciones = {};
+let currentTarifas = hotelData.tarifasConfidenciales;
+
+function init() {
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('checkin').setAttribute('min', today);
+  document.getElementById('checkout').setAttribute('min', today);
+  
+  document.getElementById('tipoTarifa').addEventListener('change', handleTarifaChange);
+  document.getElementById('checkin').addEventListener('change', calcularNoches);
+  document.getElementById('checkout').addEventListener('change', calcularNoches);
+  document.getElementById('noches').addEventListener('input', calcularTotal);
+  document.getElementById('personasAdicionales').addEventListener('input', calcularTotal);
+  document.getElementById('desayunosAdicionales').addEventListener('input', calcularTotal);
+  document.getElementById('boxLunch').addEventListener('input', calcularTotal);
+  document.getElementById('aplicarIGV').addEventListener('change', calcularTotal);
+  document.getElementById('aplicarServicio').addEventListener('change', calcularTotal);
+  
+  renderizarTablaHabitaciones();
+}
+
+function handleTarifaChange() {
+  const tipoTarifa = document.getElementById('tipoTarifa').value;
+  currentTarifas = tipoTarifa === 'confidencial' 
+    ? hotelData.tarifasConfidenciales 
+    : hotelData.tarifasDirectas;
+  
+  const checkboxesDiv = document.getElementById('checkboxesImpuestos');
+  const igvRow = document.getElementById('igvRow');
+  const servicioRow = document.getElementById('servicioRow');
+  
+  if (tipoTarifa === 'confidencial') {
+    checkboxesDiv.style.display = 'block';
+    document.getElementById('aplicarIGV').checked = true;
+    document.getElementById('aplicarServicio').checked = true;
+  } else {
+    checkboxesDiv.style.display = 'none';
+    igvRow.style.display = 'none';
+    servicioRow.style.display = 'none';
+  }
+  
+  renderizarTablaHabitaciones();
+  calcularTotal();
+}
+
+function renderizarTablaHabitaciones() {
+  const tbody = document.getElementById('roomsTableBody');
+  tbody.innerHTML = '';
+  
+  currentTarifas.forEach((habitacion) => {
+    const row = document.createElement('tr');
+    const cantidad = cantidadesHabitaciones[habitacion.tipo] || 0;
+    const noches = parseInt(document.getElementById('noches').value) || 1;
+    const subtotal = habitacion.precio * cantidad * noches;
+    
+    row.innerHTML = `
+      <td><strong>${habitacion.tipo}</strong></td>
+      <td>${habitacion.capacidad} personas</td>
+      <td><span class="price-badge">USD $${habitacion.precio.toFixed(2)}</span></td>
+      <td>
+        <input 
+          type="number" 
+          class="quantity-input" 
+          min="0" 
+          value="${cantidad}"
+          onchange="actualizarCantidad('${habitacion.tipo}', this.value)"
+        >
+      </td>
+      <td><strong>USD $${subtotal.toFixed(2)}</strong></td>
+    `;
+    
+    tbody.appendChild(row);
+  });
+}
+
+function actualizarCantidad(tipoHabitacion, cantidad) {
+  cantidadesHabitaciones[tipoHabitacion] = parseInt(cantidad) || 0;
+  calcularTotal();
+  renderizarTablaHabitaciones();
+}
+
+function calcularNoches() {
+  const checkin = document.getElementById('checkin').value;
+  const checkout = document.getElementById('checkout').value;
+  
+  if (checkin && checkout) {
+    const fechaIn = new Date(checkin);
+    const fechaOut = new Date(checkout);
+    const diffTime = fechaOut - fechaIn;
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    
+    if (diffDays > 0) {
+      document.getElementById('noches').value = diffDays;
+      calcularTotal();
+    }
+  }
+}
+
+function calcularTotal() {
+  const noches = parseInt(document.getElementById('noches').value) || 1;
+  const tipoTarifa = document.getElementById('tipoTarifa').value;
+  
+  let subtotalHabitaciones = 0;
+  currentTarifas.forEach(habitacion => {
+    const cantidad = cantidadesHabitaciones[habitacion.tipo] || 0;
+    subtotalHabitaciones += habitacion.precio * cantidad * noches;
+  });
+  
+  const personasAdicionales = parseInt(document.getElementById('personasAdicionales').value) || 0;
+  const desayunosAdicionales = parseInt(document.getElementById('desayunosAdicionales').value) || 0;
+  const boxLunch = parseInt(document.getElementById('boxLunch').value) || 0;
+  
+  const subtotalExtras = 
+    (personasAdicionales * hotelData.extras.personaAdicional) +
+    (desayunosAdicionales * hotelData.extras.desayunoAdicional) +
+    (boxLunch * hotelData.extras.boxLunch);
+  
+  let total = subtotalHabitaciones + subtotalExtras;
+  let igvMonto = 0;
+  let servicioMonto = 0;
+  
+  const igvRow = document.getElementById('igvRow');
+  const servicioRow = document.getElementById('servicioRow');
+  
+  if (tipoTarifa === 'confidencial') {
+    const aplicarIGV = document.getElementById('aplicarIGV').checked;
+    const aplicarServicio = document.getElementById('aplicarServicio').checked;
+    
+    if (aplicarIGV) {
+      igvMonto = total * 0.10;
+      total += igvMonto;
+      igvRow.style.display = 'flex';
+    } else {
+      igvRow.style.display = 'none';
+    }
+    
+    if (aplicarServicio) {
+      servicioMonto = total * 0.10;
+      total += servicioMonto;
+      servicioRow.style.display = 'flex';
+    } else {
+      servicioRow.style.display = 'none';
+    }
+  } else {
+    igvRow.style.display = 'none';
+    servicioRow.style.display = 'none';
+  }
+  
+  document.getElementById('subtotalHabitaciones').textContent = `USD $${subtotalHabitaciones.toFixed(2)}`;
+  document.getElementById('subtotalExtras').textContent = `USD $${subtotalExtras.toFixed(2)}`;
+  document.getElementById('igvMonto').textContent = `USD $${igvMonto.toFixed(2)}`;
+  document.getElementById('servicioMonto').textContent = `USD $${servicioMonto.toFixed(2)}`;
+  document.getElementById('total').textContent = `USD $${total.toFixed(2)}`;
+  
+  renderizarTablaHabitaciones();
+}
+
+function mostrarError(mensaje) {
+  const errorDiv = document.getElementById('errorMessage');
+  errorDiv.textContent = mensaje;
+  errorDiv.style.display = 'flex';
+  setTimeout(() => {
+    errorDiv.style.display = 'none';
+  }, 6000);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function mostrarExito(mensaje) {
+  const successDiv = document.getElementById('successMessage');
+  successDiv.textContent = mensaje;
+  successDiv.style.display = 'flex';
+  setTimeout(() => {
+    successDiv.style.display = 'none';
+  }, 5000);
+}
+
+function generarPDF() {
+  document.querySelectorAll('.form-input, .form-select').forEach(el => {
+    el.classList.remove('error', 'success');
+  });
+  
+  const agencia = document.getElementById('agencia').value.trim();
+  const contacto = document.getElementById('contacto').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const checkin = document.getElementById('checkin').value;
+  const checkout = document.getElementById('checkout').value;
+  
+  let errores = [];
+  
+  if (!agencia) {
+    errores.push('Nombre de Agencia');
+    document.getElementById('agencia').classList.add('error');
+  } else {
+    document.getElementById('agencia').classList.add('success');
+  }
+  
+  if (!contacto) {
+    errores.push('Contacto');
+    document.getElementById('contacto').classList.add('error');
+  } else {
+    document.getElementById('contacto').classList.add('success');
+  }
+  
+  if (!email) {
+    errores.push('Correo');
+    document.getElementById('email').classList.add('error');
+  } else if (!email.includes('@') || !email.includes('.')) {
+    mostrarError('Por favor ingrese un email válido (ejemplo: contacto@agencia.com)');
+    document.getElementById('email').classList.add('error');
+    return;
+  } else {
+    document.getElementById('email').classList.add('success');
+  }
+  
+  if (!checkin) {
+    errores.push('Fecha Check-in');
+    document.getElementById('checkin').classList.add('error');
+  } else {
+    document.getElementById('checkin').classList.add('success');
+  }
+  
+  if (!checkout) {
+    errores.push('Fecha Check-out');
+    document.getElementById('checkout').classList.add('error');
+  } else {
+    document.getElementById('checkout').classList.add('success');
+  }
+  
+  if (errores.length > 0) {
+    mostrarError(`⚠ Complete los siguientes campos obligatorios: ${errores.join(', ')}`);
+    return;
+  }
+  
+  const hayHabitaciones = Object.values(cantidadesHabitaciones).some(cant => cant > 0);
+  if (!hayHabitaciones) {
+    mostrarError('⚠ Por favor seleccione al menos una habitación antes de generar el PDF.');
+    return;
+  }
+  
+  const fechaIn = new Date(checkin);
+  const fechaOut = new Date(checkout);
+  if (fechaOut <= fechaIn) {
+    mostrarError('⚠ La fecha de Check-out debe ser posterior a la fecha de Check-in.');
+    document.getElementById('checkout').classList.add('error');
+    return;
+  }
+  
+  const btn = document.getElementById('generarPdfBtn');
+  const btnText = document.getElementById('btnText');
+  btn.disabled = true;
+  btnText.innerHTML = '<span class="spinner"></span> Generando PDF...';
+  
+  setTimeout(() => {
+    try {
+      generarPDFNativo();
+      mostrarExito('✓ ¡Cotización generada exitosamente! El archivo PDF se ha descargado.');
+    } catch (error) {
+      console.error('Error al generar PDF:', error);
+      mostrarError('⚠ Error al generar el PDF. Por favor intente nuevamente.');
+    } finally {
+      btn.disabled = false;
+      btnText.textContent = 'Generar Cotización PDF';
+    }
+  }, 300);
+}
+
+function generarPDFNativo() {
+  if (typeof window.jspdf === 'undefined') {
+    throw new Error('jsPDF no está cargado correctamente');
+  }
+  
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF({
+    unit: 'mm',
+    format: 'a4',
+    orientation: 'portrait'
+  });
+  
+  // COLORES MINIMALISTAS
+  const grisOscuro = [42, 42, 42];
+  const grisClaro = [245, 245, 245];
+  const grisLinea = [220, 220, 220];
+  const textoSecundario = [100, 100, 100];
+  
+  const agencia = document.getElementById('agencia').value.trim();
+  const contacto = document.getElementById('contacto').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const referencia = document.getElementById('referencia').value.trim() || 'N/A';
+  const checkin = document.getElementById('checkin').value;
+  const checkout = document.getElementById('checkout').value;
+  const noches = parseInt(document.getElementById('noches').value) || 1;
+  const tipoTarifa = document.getElementById('tipoTarifa').value;
+  
+  const personasAdicionales = parseInt(document.getElementById('personasAdicionales').value) || 0;
+  const desayunosAdicionales = parseInt(document.getElementById('desayunosAdicionales').value) || 0;
+  const boxLunch = parseInt(document.getElementById('boxLunch').value) || 0;
+  
+  let subtotalHabitaciones = 0;
+  const habitacionesSeleccionadas = [];
+  
+  currentTarifas.forEach(habitacion => {
+    const cantidad = cantidadesHabitaciones[habitacion.tipo] || 0;
+    if (cantidad > 0) {
+      const subtotal = habitacion.precio * cantidad * noches;
+      subtotalHabitaciones += subtotal;
+      habitacionesSeleccionadas.push({
+        tipo: habitacion.tipo,
+        cantidad: cantidad,
+        capacidad: habitacion.capacidad,
+        precio: habitacion.precio,
+        noches: noches,
+        subtotal: subtotal
+      });
+    }
+  });
+  
+  const subtotalExtras = 
+    (personasAdicionales * hotelData.extras.personaAdicional) +
+    (desayunosAdicionales * hotelData.extras.desayunoAdicional) +
+    (boxLunch * hotelData.extras.boxLunch);
+  
+  let total = subtotalHabitaciones + subtotalExtras;
+  let igvMonto = 0;
+  let servicioMonto = 0;
+  let aplicarIGV = false;
+  let aplicarServicio = false;
+  
+  if (tipoTarifa === 'confidencial') {
+    aplicarIGV = document.getElementById('aplicarIGV').checked;
+    aplicarServicio = document.getElementById('aplicarServicio').checked;
+    
+    if (aplicarIGV) {
+      igvMonto = total * 0.10;
+      total += igvMonto;
+    }
+    
+    if (aplicarServicio) {
+      servicioMonto = total * 0.10;
+      total += servicioMonto;
+    }
+  }
+  
+  const totalHabitaciones = Object.values(cantidadesHabitaciones).reduce((sum, cant) => sum + cant, 0);
+  const tipoReserva = totalHabitaciones <= 4 ? 'FITS' : 'GRUPOS';
+  
+
+  
+  // ============================================
+  // PÁGINA 1 - COTIZACIÓN
+  // ============================================
+  
+  let yPos = 20;
+  
+  // ENCABEZADO ULTRA MINIMALISTA - SOLO TEXTO
+  pdf.setTextColor(...grisOscuro);
+  pdf.setFontSize(18);
+  pdf.setFont(undefined, 'bold');
+  pdf.text('INTITERRA APART HOTEL', 105, yPos, { align: 'center' });
+  
+  pdf.setFontSize(9);
+  pdf.setFont(undefined, 'normal');
+  pdf.setTextColor(...textoSecundario);
+  pdf.text('Valle Sagrado - Cusco, Perú', 105, yPos + 6, { align: 'center' });
+  
+  yPos += 15;
+  
+  // LÍNEA SEPARADORA SUTIL
+  pdf.setDrawColor(...grisLinea);
+  pdf.setLineWidth(0.3);
+  pdf.line(10, yPos, 200, yPos);
+  
+  yPos += 8;
+  
+  // REFERENCIA Y FECHA - ALINEADAS
+  pdf.setFontSize(8);
+  pdf.setFont(undefined, 'bold');
+  pdf.setTextColor(...textoSecundario);
+  pdf.text('Referencia:', 15, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.setTextColor(...grisOscuro);
+  pdf.text(referencia, 35, yPos);
+  
+  const fechaEmision = new Date().toLocaleDateString('es-PE');
+  pdf.setFont(undefined, 'bold');
+  pdf.setTextColor(...textoSecundario);
+  pdf.text('Fecha:', 160, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.setTextColor(...grisOscuro);
+  pdf.text(fechaEmision, 200, yPos, { align: 'right' });
+  
+  yPos += 8;
+  
+  // DATOS PRINCIPALES - MINIMALISTA
+  pdf.setFontSize(10);
+  pdf.setFont(undefined, 'bold');
+  pdf.setTextColor(...grisOscuro);
+  pdf.text('Datos de la Agencia', 15, yPos);
+  
+  yPos += 6;
+  pdf.setFontSize(8);
+  
+  pdf.setFont(undefined, 'bold');
+  pdf.setTextColor(...textoSecundario);
+  pdf.text('Agencia:', 15, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.setTextColor(...grisOscuro);
+  pdf.text(agencia.substring(0, 40), 35, yPos);
+  
+  yPos += 5;
+  pdf.setFont(undefined, 'bold');
+  pdf.setTextColor(...textoSecundario);
+  pdf.text('Contacto:', 15, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.setTextColor(...grisOscuro);
+  pdf.text(contacto.substring(0, 40), 35, yPos);
+  
+  yPos += 5;
+  pdf.setFont(undefined, 'bold');
+  pdf.setTextColor(...textoSecundario);
+  pdf.text('Correo:', 15, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.setTextColor(...grisOscuro);
+  pdf.text(email.substring(0, 45), 35, yPos);
+  
+  yPos += 5;
+  pdf.setFont(undefined, 'bold');
+  pdf.setTextColor(...textoSecundario);
+  pdf.text('Teléfono:', 15, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.setTextColor(...grisOscuro);
+  pdf.text('Ver email para contacto', 35, yPos);
+  
+  yPos += 8;
+  
+  // LÍNEA SEPARADORA
+  pdf.setDrawColor(...grisLinea);
+  pdf.setLineWidth(0.3);
+  pdf.line(10, yPos, 200, yPos);
+  
+  yPos += 8;
+  
+  // DETALLES DE RESERVA
+  pdf.setFontSize(10);
+  pdf.setFont(undefined, 'bold');
+  pdf.setTextColor(...grisOscuro);
+  pdf.text('Detalles de Reserva', 15, yPos);
+  
+  yPos += 6;
+  pdf.setFontSize(8);
+  
+  pdf.setFont(undefined, 'bold');
+  pdf.setTextColor(...textoSecundario);
+  pdf.text('Check-in:', 15, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.setTextColor(...grisOscuro);
+  pdf.text(checkin, 35, yPos);
+  
+  pdf.setFont(undefined, 'bold');
+  pdf.setTextColor(...textoSecundario);
+  pdf.text('Check-out:', 80, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.setTextColor(...grisOscuro);
+  pdf.text(checkout, 100, yPos);
+  
+  pdf.setFont(undefined, 'bold');
+  pdf.setTextColor(...textoSecundario);
+  pdf.text('Noches:', 145, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.setTextColor(...grisOscuro);
+  pdf.text(noches.toString(), 162, yPos);
+  
+  pdf.setFont(undefined, 'bold');
+  pdf.setTextColor(...textoSecundario);
+  pdf.text('Tarifa:', 175, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.setTextColor(...grisOscuro);
+  pdf.text(tipoTarifa === 'confidencial' ? 'Confidencial' : 'Directa', 190, yPos);
+  
+  yPos += 8;
+  
+  // LÍNEA SEPARADORA
+  pdf.setDrawColor(...grisLinea);
+  pdf.line(10, yPos, 200, yPos);
+  
+  yPos += 8;
+  
+  // TABLA DE HABITACIONES - MINIMALISTA
+  pdf.setFontSize(10);
+  pdf.setFont(undefined, 'bold');
+  pdf.setTextColor(...grisOscuro);
+  pdf.text('Habitaciones', 15, yPos);
+  
+  yPos += 5;
+  
+  if (habitacionesSeleccionadas.length > 0) {
+    const tableData = habitacionesSeleccionadas.map(hab => [
+      hab.tipo,
+      hab.cantidad.toString(),
+      hab.capacidad.toString(),
+      `$${hab.precio.toFixed(2)}`,
+      hab.noches.toString(),
+      `$${hab.subtotal.toFixed(2)}`
+    ]);
+    
+    pdf.autoTable({
+      startY: yPos,
+      head: [['Tipo Habitación', 'Cant', 'Cap', 'Tarifa/N', 'Noches', 'Subtotal']],
+      body: tableData,
+      theme: 'plain',
+      headStyles: {
+        fillColor: grisClaro,
+        textColor: grisOscuro,
+        fontSize: 7.5,
+        fontStyle: 'bold',
+        halign: 'center',
+        cellPadding: 3
+      },
+      bodyStyles: {
+        fontSize: 8,
+        textColor: grisOscuro,
+        cellPadding: 3
+      },
+      columnStyles: {
+        0: { cellWidth: 70, halign: 'left' },
+        1: { cellWidth: 18, halign: 'center' },
+        2: { cellWidth: 18, halign: 'center' },
+        3: { cellWidth: 26, halign: 'right' },
+        4: { cellWidth: 20, halign: 'center' },
+        5: { cellWidth: 28, halign: 'right', fontStyle: 'bold' }
+      },
+      alternateRowStyles: {
+        fillColor: [250, 250, 250]
+      },
+      margin: { left: 10, right: 10 }
+    });
+    
+    yPos = pdf.lastAutoTable.finalY + 5;
+  }
+  
+  // SERVICIOS ADICIONALES
+  if (personasAdicionales > 0 || desayunosAdicionales > 0 || boxLunch > 0) {
+    pdf.setFontSize(10);
+    pdf.setFont(undefined, 'bold');
+    pdf.setTextColor(...grisOscuro);
+    pdf.text('Servicios Adicionales', 15, yPos);
+    
+    yPos += 5;
+    
+    const extrasData = [];
+    if (personasAdicionales > 0) {
+      extrasData.push([
+        'Personas Adicionales',
+        personasAdicionales.toString(),
+        '-',
+        `$${hotelData.extras.personaAdicional.toFixed(2)}`,
+        '-',
+        `$${(personasAdicionales * hotelData.extras.personaAdicional).toFixed(2)}`
+      ]);
+    }
+    if (desayunosAdicionales > 0) {
+      extrasData.push([
+        'Desayunos Adicionales',
+        desayunosAdicionales.toString(),
+        '-',
+        `$${hotelData.extras.desayunoAdicional.toFixed(2)}`,
+        '-',
+        `$${(desayunosAdicionales * hotelData.extras.desayunoAdicional).toFixed(2)}`
+      ]);
+    }
+    if (boxLunch > 0) {
+      extrasData.push([
+        'Box Lunch',
+        boxLunch.toString(),
+        '-',
+        `$${hotelData.extras.boxLunch.toFixed(2)}`,
+        '-',
+        `$${(boxLunch * hotelData.extras.boxLunch).toFixed(2)}`
+      ]);
+    }
+    
+    pdf.autoTable({
+      startY: yPos,
+      head: [['Servicio Adicional', 'Cant', 'Cap', 'Precio', 'Noch', 'Subtotal']],
+      body: extrasData,
+      theme: 'plain',
+      headStyles: {
+        fillColor: grisClaro,
+        textColor: grisOscuro,
+        fontSize: 7.5,
+        fontStyle: 'bold',
+        halign: 'center',
+        cellPadding: 3
+      },
+      bodyStyles: {
+        fontSize: 8,
+        textColor: grisOscuro,
+        cellPadding: 3
+      },
+      columnStyles: {
+        0: { cellWidth: 70, halign: 'left' },
+        1: { cellWidth: 18, halign: 'center' },
+        2: { cellWidth: 18, halign: 'center' },
+        3: { cellWidth: 26, halign: 'right' },
+        4: { cellWidth: 20, halign: 'center' },
+        5: { cellWidth: 28, halign: 'right', fontStyle: 'bold' }
+      },
+      alternateRowStyles: {
+        fillColor: [250, 250, 250]
+      },
+      margin: { left: 10, right: 10 }
+    });
+    
+    yPos = pdf.lastAutoTable.finalY + 5;
+  }
+  
+  // LÍNEA SEPARADORA
+  pdf.setDrawColor(...grisLinea);
+  pdf.line(10, yPos, 200, yPos);
+  
+  yPos += 8;
+  
+  // CÁLCULOS Y TOTALES - ALINEADOS A LA DERECHA
+  const boxX = 120;
+  const boxWidth = 80;
+  const subtotalGeneral = subtotalHabitaciones + subtotalExtras;
+  
+  pdf.setFontSize(8);
+  pdf.setFont(undefined, 'normal');
+  pdf.setTextColor(...textoSecundario);
+  
+  let totalY = yPos;
+  
+  pdf.text('Subtotal alojamiento', boxX, totalY);
+  pdf.setTextColor(...grisOscuro);
+  pdf.setFont(undefined, 'bold');
+  pdf.text(`$${subtotalHabitaciones.toFixed(2)}`, boxX + boxWidth, totalY, { align: 'right' });
+  
+  if (subtotalExtras > 0) {
+    totalY += 5;
+    pdf.setFont(undefined, 'normal');
+    pdf.setTextColor(...textoSecundario);
+    pdf.text('Servicios adicionales', boxX, totalY);
+    pdf.setTextColor(...grisOscuro);
+    pdf.setFont(undefined, 'bold');
+    pdf.text(`$${subtotalExtras.toFixed(2)}`, boxX + boxWidth, totalY, { align: 'right' });
+  }
+  
+  totalY += 5;
+  pdf.setFont(undefined, 'normal');
+  pdf.setTextColor(...textoSecundario);
+  pdf.text('Subtotal general', boxX, totalY);
+  pdf.setTextColor(...grisOscuro);
+  pdf.setFont(undefined, 'bold');
+  pdf.text(`$${subtotalGeneral.toFixed(2)}`, boxX + boxWidth, totalY, { align: 'right' });
+  
+  if (igvMonto > 0) {
+    totalY += 5;
+    pdf.setFont(undefined, 'normal');
+    pdf.setTextColor(...textoSecundario);
+    pdf.text('IGV 10%', boxX, totalY);
+    pdf.setTextColor(...grisOscuro);
+    pdf.setFont(undefined, 'bold');
+    pdf.text(`$${igvMonto.toFixed(2)}`, boxX + boxWidth, totalY, { align: 'right' });
+  }
+  
+  if (servicioMonto > 0) {
+    totalY += 5;
+    pdf.setFont(undefined, 'normal');
+    pdf.setTextColor(...textoSecundario);
+    pdf.text('Servicio 10%', boxX, totalY);
+    pdf.setTextColor(...grisOscuro);
+    pdf.setFont(undefined, 'bold');
+    pdf.text(`$${servicioMonto.toFixed(2)}`, boxX + boxWidth, totalY, { align: 'right' });
+  }
+  
+  // LÍNEA DOBLE ANTES DEL TOTAL
+  totalY += 6;
+  pdf.setDrawColor(...grisOscuro);
+  pdf.setLineWidth(0.5);
+  pdf.line(boxX, totalY, boxX + boxWidth, totalY);
+  pdf.line(boxX, totalY + 0.8, boxX + boxWidth, totalY + 0.8);
+  
+  // TOTAL NETO DESTACADO
+  totalY += 6;
+  pdf.setFontSize(11);
+  pdf.setFont(undefined, 'bold');
+  pdf.setTextColor(...grisOscuro);
+  pdf.text('TOTAL NETO', boxX, totalY);
+  pdf.setFontSize(13);
+  pdf.text(`USD $${total.toFixed(2)}`, boxX + boxWidth, totalY, { align: 'right' });
+  
+  yPos = totalY + 10;
+  
+  // ============================================
+  // PÁGINA 2 - TÉRMINOS E INFORMACIÓN
+  // ============================================
+  
+  pdf.addPage();
+  yPos = 20;
+  
+  // ENCABEZADO PÁGINA 2
+  pdf.setTextColor(...grisOscuro);
+  pdf.setFontSize(18);
+  pdf.setFont(undefined, 'bold');
+  pdf.text('INTITERRA APART HOTEL', 105, yPos, { align: 'center' });
+  
+  pdf.setFontSize(9);
+  pdf.setFont(undefined, 'normal');
+  pdf.setTextColor(...textoSecundario);
+  pdf.text('Términos e Información', 105, yPos + 6, { align: 'center' });
+  
+  yPos += 15;
+  
+  pdf.setDrawColor(...grisLinea);
+  pdf.setLineWidth(0.3);
+  pdf.line(10, yPos, 200, yPos);
+  
+  yPos += 10;
+  
+  // SERVICIOS INCLUIDOS - 6 ITEMS
+  pdf.setFontSize(10);
+  pdf.setFont(undefined, 'bold');
+  pdf.setTextColor(...grisOscuro);
+  pdf.text('Servicios Incluidos', 15, yPos);
+  
+  yPos += 6;
+  pdf.setFontSize(8);
+  pdf.setFont(undefined, 'normal');
+  pdf.setTextColor(...grisOscuro);
+  
+  const servicios = [
+    '• Desayuno americano buffet',
+    '• WiFi alta velocidad ilimitado',
+    '• Acceso a áreas comunes y jardines',
+    '• Estacionamiento privado',
+    '• Check-in 2PM / Check-out 10AM',
+    '• Atención al huésped 24/7'
+  ];
+  
+  servicios.forEach((s, i) => {
+    pdf.text(s, 15, yPos + (i * 5));
+  });
+  
+  yPos += 35;
+  
+  // LÍNEA SEPARADORA
+  pdf.setDrawColor(...grisLinea);
+  pdf.line(10, yPos, 200, yPos);
+  
+  yPos += 10;
+  
+  // TÉRMINOS Y CONDICIONES - 5 PUNTOS
+  pdf.setFontSize(10);
+  pdf.setFont(undefined, 'bold');
+  pdf.setTextColor(...grisOscuro);
+  pdf.text('Términos y Condiciones', 15, yPos);
+  
+  yPos += 7;
+  pdf.setFontSize(8);
+  pdf.setFont(undefined, 'normal');
+  
+  pdf.setFont(undefined, 'bold');
+  pdf.text('1. Validez:', 15, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.text('Cotización válida 7 días desde emisión. Precios sujetos a disponibilidad.', 35, yPos);
+  
+  yPos += 6;
+  pdf.setFont(undefined, 'bold');
+  pdf.text('2. Depósito:', 15, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.text('30% del total requerido para confirmar reserva. No reembolsable.', 35, yPos);
+  
+  yPos += 6;
+  pdf.setFont(undefined, 'bold');
+  pdf.text('3. Pago Final:', 15, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.text('70% restante debe abonarse 5 días antes del check-in.', 35, yPos);
+  
+  yPos += 6;
+  pdf.setFont(undefined, 'bold');
+  pdf.text('4. Cambios:', 15, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.text('Cambios de fecha sujetos a disponibilidad y diferencias tarifarias.', 35, yPos);
+  
+  yPos += 6;
+  pdf.setFont(undefined, 'bold');
+  pdf.text('5. No-Show:', 15, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.text('No presentarse implica cargo del 100% del total. Sin excepciones.', 35, yPos);
+  
+  yPos += 12;
+  
+  // LÍNEA SEPARADORA
+  pdf.setDrawColor(...grisLinea);
+  pdf.line(10, yPos, 200, yPos);
+  
+  yPos += 10;
+  
+  // POLÍTICA DE CANCELACIÓN
+  pdf.setFontSize(10);
+  pdf.setFont(undefined, 'bold');
+  pdf.setTextColor(...grisOscuro);
+  pdf.text('Política de Cancelación', 15, yPos);
+  
+  yPos += 7;
+  pdf.setFontSize(8);
+  
+  // FITS
+  pdf.setFont(undefined, 'bold');
+  pdf.text('FITS (1-4 habitaciones):', 15, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.text('Más de 20 días: 0% penalidad', 20, yPos + 5);
+  pdf.text('19-16 días: 50% penalidad', 20, yPos + 10);
+  pdf.text('Menos de 15 días: 100% penalidad', 20, yPos + 15);
+  
+  // GRUPOS
+  pdf.setFont(undefined, 'bold');
+  pdf.text('GRUPOS (5+ habitaciones):', 110, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.text('Más de 45 días: 0% penalidad', 115, yPos + 5);
+  pdf.text('44-30 días: 50% penalidad', 115, yPos + 10);
+  pdf.text('Menos de 29 días: 100% penalidad', 115, yPos + 15);
+  
+  yPos += 25;
+  
+  // LÍNEA SEPARADORA
+  pdf.setDrawColor(...grisLinea);
+  pdf.line(10, yPos, 200, yPos);
+  
+  yPos += 10;
+  
+  // CONTACTO INSTITUCIONAL
+  pdf.setFontSize(10);
+  pdf.setFont(undefined, 'bold');
+  pdf.setTextColor(...grisOscuro);
+  pdf.text('Información de Contacto', 15, yPos);
+  
+  yPos += 7;
+  pdf.setFontSize(8);
+  pdf.setFont(undefined, 'normal');
+  
+  pdf.setFont(undefined, 'bold');
+  pdf.text('Hotel:', 15, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.text('Intiterra Apart Hotel', 35, yPos);
+  
+  yPos += 5;
+  pdf.setFont(undefined, 'bold');
+  pdf.text('Ubicación:', 15, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.text('Yanahuara, Valle Sagrado - Cusco, Perú', 35, yPos);
+  
+  yPos += 5;
+  pdf.setFont(undefined, 'bold');
+  pdf.text('Correo:', 15, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.text('reservas@intiterra.com', 35, yPos);
+  
+  yPos += 5;
+  pdf.setFont(undefined, 'bold');
+  pdf.text('WhatsApp:', 15, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.text('+51 960 714 440', 35, yPos);
+  
+  yPos += 10;
+  
+  // LÍNEA SEPARADORA
+  pdf.setDrawColor(...grisLinea);
+  pdf.line(10, yPos, 200, yPos);
+  
+  yPos += 10;
+  
+  // FORMAS DE PAGO
+  pdf.setFontSize(10);
+  pdf.setFont(undefined, 'bold');
+  pdf.setTextColor(...grisOscuro);
+  pdf.text('Formas de Pago', 15, yPos);
+  
+  yPos += 7;
+  pdf.setFontSize(8);
+  pdf.setFont(undefined, 'normal');
+  
+  pdf.setFont(undefined, 'bold');
+  pdf.text('Razón Social:', 15, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.text('DENCUS INVERSIONES EIRL', 35, yPos);
+  
+  yPos += 5;
+  pdf.setFont(undefined, 'bold');
+  pdf.text('BCP USD:', 15, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.text('285-2410873-1-48', 35, yPos);
+  
+  yPos += 5;
+  pdf.setFont(undefined, 'bold');
+  pdf.text('BCP Soles:', 15, yPos);
+  pdf.setFont(undefined, 'normal');
+  pdf.text('194-8970734-0-72', 35, yPos);
+  
+  // PIE DE PÁGINA MINIMALISTA
+  const footerY = 280;
+  pdf.setDrawColor(...grisLinea);
+  pdf.setLineWidth(0.3);
+  pdf.line(10, footerY, 200, footerY);
+  
+  pdf.setFontSize(7);
+  pdf.setTextColor(...textoSecundario);
+  pdf.setFont(undefined, 'normal');
+  pdf.text('Intiterra Apart Hotel - Cotización generada el ' + fechaEmision, 105, footerY + 5, { align: 'center' });
+  pdf.text('Gracias por su preferencia', 105, footerY + 9, { align: 'center' });
+  
+  // Guardar PDF
+  const fecha = new Date().toISOString().split('T')[0];
+  const nombreArchivo = `COT-${fecha}-${agencia.replace(/[^a-zA-Z0-9]/g, '-').substring(0, 20)}.pdf`;
+  pdf.save(nombreArchivo);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+    </script>
+</body>
+</html>
